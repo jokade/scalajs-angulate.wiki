@@ -1,12 +1,95 @@
-##  Version 0.2
+##  Version 0.2 (11.05.15)
 This release contains many enhancements and changes to both, Angular.js facade traits and angulate-specific extensions. Starting with this release, angulate only supports Scala.js 0.6+.
 
-#### Major Changes
-##### Base package
+### Major Changes and Enhancements
+#### Base Package
 To avoid confusion and simplifiy the API, the base package has been renamed from `biz.enef.angular` to __biz.enef.angulate__.
 
-##### Angular2-style Components
-TBD
+#### Support for Function Parameter DI
+angulate 0.2 has generalized support for dependency injection of function arguments (see [#25](https://github.com/jokade/scalajs-angulate/issues/25)). When a scala function is passed to a parameter of type `AnnotatedFunction` it will be translated into an Angular.js inline DI array.
 
-#### Other Changes
-* Remove support for `@ExportToScope`
+Example:
+```scala
+import biz.enef.angulate._
+
+// façade trait for some Angular module
+trait SomeAngularModule extends js.Object {
+  // this version of foo() expects a js.Function as its argument;
+  // function DI will probably not work due to minification
+  def foo(bar: js.Function) : Unit = js.native
+
+  // this version of foo() can be called with a Scala function (literal);
+  // the function argument is translated into an Angular inline DI array,
+  // so that dependency injection will work with minification
+  def foo(bar: AnnotatedFunction) : Unit = js.native
+}
+
+val module = angular.module("someAngularModule").asInstanceOf[SomeAngularModule]
+
+// the anonymous function is implicitly converted into an AnnotatedFunction
+// which in turn will be translated into
+// module.foo(["$location","$routeProvider",($location,$routeProvider) => ...])
+module.foo( ($location: Location, $routeProvider: RouteProvider) => {
+  /* ... */
+})
+```
+#### Remove Support for @ExportToScope
+Support for exporting the controller of a directive to the directive's scope via `@ExportToScope` has been dropped. Please check if Angular2-style components (see next section) are a viable replacement.
+
+#### Angular2-style Components
+angulate 0.2 comes with experimental support for [Angular2-style components](https://angular.io/docs/js/latest/guide/making-components.html) (see [#26](https://github.com/jokade/scalajs-angulate/issues/26)).
+Components are directly tranlsated into an Angular 1.x directive + a corresponding controller.
+
+Example:
+```scala
+@Component(ComponentDef(
+  selector = "counter",  // component name (i.e. the HTML tag)
+  templateUrl = "counter.html"  // URL of the HTML template to be used for this component
+  bind = js.Dictionary(
+   "init" -> "@"  // assign the value of the DOM attribute 'init' to the class property with the same name 
+  )
+))
+class Counter {
+
+  var count = 0
+
+  def init = ???  // required to mark 'init' as a property with getter/setter
+
+  // called with the value of the DOM attribute 'init'
+  def init_=(s: String) = count = s.toInt
+
+  def inc() = count += 1
+
+  def dec() = count -= 1
+
+}
+
+val module = angulate.createModule("foo")
+module.componentOf[Counter]
+```
+```html
+<!-- counter.html -->
+<div>
+  {{count}}
+  <button ng-click="inc()">+</button>
+  <button ng-click="dec()">-</button>
+</div>
+```
+```html
+<!-- index.html -->
+<counter init="42"/>
+```
+
+**Note:** Angular2 defines the `template` and `templateUrl` properties in a separate `@View` annotation. 
+
+### Other Changes and Enhancements
+* Extend `Directive` interface (see [this commit](https://github.com/jokade/scalajs-angulate/commit/01746790e5bbcbf3b4b88029b828a3f2edafd503))
+* Add API for `$locationProvider` (trait `LocationProvider`)
+* Replace macros in facade traits with macros defined on rich wrapper classes ([#23](https://github.com/jokade/scalajs-angulate/issues/23))
+
+### Solved Issues
+* [#29](https://github.com/jokade/scalajs-angulate/issues/29): correct handling of directive controllers
+* [#37](https://github.com/jokade/scalajs-angulate/issues/37): allow defining required controllers in directives
+* [#38](https://github.com/jokade/scalajs-angulate/issues/38): defs without parens not working
+* [#44](https://github.com/jokade/scalajs-angulate/issues/44): `Location.search` should return `Location`
+* [#45](https://github.com/jokade/scalajs-angulate/issues/45): missing `import scalajs.js` in AnnotatedFunction macro

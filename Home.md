@@ -1,5 +1,6 @@
 # scalajs-angulate wiki
 
-### Contents
+#### Contents
 * [[Release Notes|release-notes]]
 * [[Known Problems and Limitations|known-problems]]
+* [[Debugging|debugging]]

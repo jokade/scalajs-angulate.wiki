@@ -20,4 +20,11 @@ class Foo
   )))
 class Foo
 ```
-**affected Versions:** 0.2
+**affected Versions:** 0.2+
+
+
+### ngRoute / ui-router
+#### Controller
+As of version 0.2, body scope `Controller`s cannot be used in state definitions for `ngRoute` or `ui-router` (see [#60](https://github.com/jokade/scalajs-angulate/issues/60)). Please use `ScopeController`s for routes instead.
+
+**affected Versions:** 0.2+

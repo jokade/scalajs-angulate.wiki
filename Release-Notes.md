@@ -9,9 +9,22 @@ This release provides some bug fixes and adds some more façade traits for angul
 * [#65](https://github.com/jokade/scalajs-angulate/issues/65): add façade for $cookies service (Angular 1.4+)
 * [#67](https://github.com/jokade/scalajs-angulate/pull/67): add withCredentials flag to HttpDefaults
 
+
+This release requires Scala.js 0.6.3+.
+
+**sbt settings:**
+```scala
+libraryDependencies += "biz.enef" %%% "scalajs-angulate" % "0.2.1"
+```
+
+
 ##  Version 0.2 (11.05.15)
 This release contains many enhancements and changes to both, Angular.js facade traits and angulate-specific extensions. Starting with this release, angulate only supports Scala.js 0.6+.
 
+**sbt settings:**
+```scala
+libraryDependencies += "biz.enef" %%% "scalajs-angulate" % "0.2"
+```
 ### Major Changes and Enhancements
 #### Base Package
 To avoid confusion and simplifiy the API, the base package has been renamed from `biz.enef.angular` to __biz.enef.angulate__.

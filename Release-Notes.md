@@ -7,6 +7,7 @@ This release provides some bug fixes and adds some more façade traits for angul
 * [#59](https://github.com/jokade/scalajs-angulate/issues/59): throw specific exception when angular.js is not loaded
 * [#60 solved](https://github.com/jokade/scalajs-angulate/issues/60): body scope `Controller`s don't work with ngRoute and ui-router
 * [#65](https://github.com/jokade/scalajs-angulate/issues/65): add façade for $cookies service (Angular 1.4+)
+* [#67](https://github.com/jokade/scalajs-angulate/pull/67): add withCredentials flag to HttpDefaults
 
 ##  Version 0.2 (11.05.15)
 This release contains many enhancements and changes to both, Angular.js facade traits and angulate-specific extensions. Starting with this release, angulate only supports Scala.js 0.6+.

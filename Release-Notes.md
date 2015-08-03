@@ -1,3 +1,14 @@
+## Version 0.2.2 (03.08.15)
+This release provides some bug fixes and minor enhancements to façade traits:
+* [#69 solved](https://github.com/jokade/scalajs-angulate/issues/69): HttpDefaults: properties should be vars
+* [#71 solved](https://github.com/jokade/scalajs-angulate/issues/71): TypeError on empty response from HTTP request
+* [#72 solved](https://github.com/jokade/scalajs-angulate/issues/72): Directive: exception during instantiation due to wrong default value for restrict
+* [#73 solved](https://github.com/jokade/scalajs-angulate/issues/73): Compile: remove apply() with JQuery params
+* [#74 solved](https://github.com/jokade/scalajs-angulate/issues/74): Directive: correct signature of compile()
+* `JQLite`: add property `length` and Angular extras (`JQLite` now extends `AugmentedJQ`)
+* `$watch`: add param `objectEquality`
+* `Scope`: correct signatures of `$eval` and `$evalAsync`
+
 ##  Version 0.2.1 (13.06.15)
 This release provides some bug fixes and adds some more façade traits for angular services:
 * [#53](https://github.com/jokade/scalajs-angulate/issues/53): façade trait for $animate

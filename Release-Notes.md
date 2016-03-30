@@ -1,3 +1,10 @@
+## Version 0.2.3 (30.03.16)
+This release is for Scala.js 0.6.3 and provides some bug fixes and minor enhancements to façade traits:
+* [#78](https://github.com/jokade/scalajs-angulate/issues/78): Add ngResource Support
+* [#85 solved](https://github.com/jokade/scalajs-angulate/issues/85): Calling .future on HttpPromise results in compiler error
+* [#88](https://github.com/jokade/scalajs-angulate/issues/88): Increased annotated function support from 5 parameters to 22 parameters
+
+
 ## Version 0.2.2 (03.08.15)
 This release provides some bug fixes and minor enhancements to façade traits:
 * [#69 solved](https://github.com/jokade/scalajs-angulate/issues/69): HttpDefaults: properties should be vars

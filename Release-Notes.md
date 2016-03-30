@@ -1,3 +1,7 @@
+## Version 0.2.4 (30.03.16)
+This release is for Scala.js 0.6.8+ and contains only internal changes required by this upgrade. No functional changes compared to 0.2.3.
+
+
 ## Version 0.2.3 (30.03.16)
 This release is for Scala.js 0.6.3+ and provides some bug fixes and minor enhancements to façade traits:
 * [#78](https://github.com/jokade/scalajs-angulate/issues/78): Add ngResource Support
